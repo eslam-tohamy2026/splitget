@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="content-security-policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>splitget - segmented download manager</title>
+<style>
+  :root { --bg:#0d1117; --panel:#161b22; --border:#2b333d; --text:#e6edf3; --dim:#8b949e; --accent:#22c1c3; --accent2:#4c8dff; --ok:#3fb950; --err:#f85149; --warn:#d29922; }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--bg); color:var(--text); font:15px/1.5 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; min-height:100vh; }
+  .wrap { max-width:860px; margin:0 auto; padding:28px 20px 60px; }
+  header { display:flex; align-items:baseline; gap:12px; margin-bottom:6px; }
+  h1 { font-size:26px; letter-spacing:-.5px; }
+  h1 .grad { background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .tag { color:var(--dim); font-size:14px; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:18px; margin-top:18px; }
+  .urlrow { display:flex; gap:10px; flex-wrap:wrap; }
+  input[type=text], input[type=number] { background:#0d1117; border:1px solid var(--border); color:var(--text); border-radius:8px; padding:10px 12px; font-size:14px; }
+  input[type=text] { flex:1; min-width:220px; }
+  input[type=number] { width:110px; }
+  input:focus { outline:none; border-color:var(--accent); }
+  button { background:linear-gradient(90deg,var(--accent),var(--accent2)); color:#fff; border:0; border-radius:8px; padding:10px 18px; font-size:14px; font-weight:600; cursor:pointer; }
+  button.ghost { background:transparent; border:1px solid var(--border); color:var(--dim); font-weight:400; padding:6px 12px; }
+  .probe { display:none; margin-top:14px; color:var(--dim); font-size:13.5px; }
+  .probe b { color:var(--text); }
+  .err { color:var(--err); font-size:13px; margin-top:10px; display:none; }
+  h2 { font-size:15px; color:var(--dim); font-weight:600; text-transform:uppercase; letter-spacing:.8px; margin:26px 0 4px; }
+  .job { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin-top:12px; }
+  .job .top { display:flex; align-items:center; gap:10px; }
+  .job .name { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:500; }
+  .badge { font-size:11px; padding:2px 9px; border-radius:20px; flex:none; }
+  .b-queued { background:#30363d; color:var(--dim); }
+  .b-running { background:#0e3a3b; color:#5eead4; }
+  .b-done { background:#0e2f1a; color:var(--ok); }
+  .b-error { background:#3d1315; color:var(--err); }
+  .b-paused { background:#3a2d06; color:var(--warn); }
+  .bar { height:6px; background:#0d1117; border-radius:3px; margin-top:10px; overflow:hidden; }
+  .bar i { display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width .25s; border-radius:3px; }
+  .stats { display:flex; gap:14px; color:var(--dim); font-size:12.5px; margin-top:8px; align-items:center; flex-wrap:wrap; }
+  .stats a { color:var(--accent); text-decoration:none; }
+  .stats .spacer { flex:1; }
+  footer { color:var(--dim); font-size:12.5px; margin-top:34px; border-top:1px solid var(--border); padding-top:16px; }
+  #files div a { color:var(--accent); text-decoration:none; }
+  #files div { padding:3px 0; font-size:13.5px; }
+  .partial { color:var(--warn); font-size:11.5px; }
+  .spin { display:inline-block; width:12px; height:12px; border:2px solid #ffffff66; border-top-color:#fff; border-radius:50%; animation:sp .7s linear infinite; vertical-align:-2px; }
+  @keyframes sp { to { transform:rotate(360deg); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1><span class="grad">splitget</span></h1><span class="tag">download manager - segmented, resumable, verified</span></header>
+
+  <div class="card">
+    <div class="urlrow">
+      <input type="text" id="url" placeholder="Paste a direct file link" spellcheck="false">
+      <input type="number" id="segments" min="1" max="32" value="8" title="Connections per file">
+      <button id="addBtn">Download</button>
+      <button class="ghost" id="probeBtn">Check</button>
+    </div>
+    <div class="probe" id="probe"></div>
+    <div class="err" id="err"></div>
+  </div>
+
+  <h2>Queue</h2>
+  <div id="jobs"><div class="tag" id="emptyJobs">Nothing yet. Add a link above.</div></div>
+
+  <h2>Files</h2>
+  <div id="files" class="card"><div class="tag">Downloads land here.</div></div>
+
+  <footer>
+    Runs entirely on your machine. Every file downloads over multiple connections at once, retries failed segments,
+    resumes where it stopped (even after closing), and verifies its size and optional checksum.
+  </footer>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
