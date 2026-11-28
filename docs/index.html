@@ -31,7 +31,7 @@
 <body>
 <div class="wrap">
   <h1>splitget</h1>
-  <p class="sub">A download manager in the spirit of IDM. Up to 32 connections per file, pause and resume that survive anything, automatic retries, and integrity checks on every byte.</p>
+  <p class="sub">A download manager in the spirit of IDM. Up to 32 connections per file, pause and resume that survive anything, automatic retries, speed limits, and integrity checks on every byte. Version 2.0.0.</p>
   <div class="cta">
     <a href="https://github.com/eslam-tohamy2026/splitget">Get it on GitHub</a>
     <a class="alt" href="https://github.com/eslam-tohamy2026/splitget/releases">Releases</a>
@@ -39,8 +39,10 @@
   <img class="shot" src="screenshot.png" alt="splitget queue showing finished downloads with speeds and connection counts">
   <div class="grid">
     <div class="feat"><h3>Segmented speed</h3><p>Many connections per file over HTTP ranges. Saturate your link instead of one socket.</p></div>
-    <div class="feat"><h3>Resume anything</h3><p>Progress saved every second. kill -9, power loss, closed laptop: run it again and continue.</p></div>
-    <div class="feat"><h3>Verified bytes</h3><p>Size always checked, optional sha256. A corrupt file fails loudly instead of landing in your folder.</p></div>
+    <div class="feat"><h3>Resume anything</h3><p>Progress saved twice a second, atomically. kill -9, power loss, closed laptop: run it again and continue.</p></div>
+    <div class="feat"><h3>Verified bytes</h3><p>Size always checked, plus sha256/sha1/md5/sha512 and the checksum the server itself sends. A corrupt file fails loudly instead of landing in your folder.</p></div>
+    <div class="feat"><h3>Speed limit</h3><p>Cap a download (500K, 2M) so it stops hogging the connection, from the CLI or the UI.</p></div>
+    <div class="feat"><h3>No re-downloads</h3><p>A finished file is skipped, not fetched again. A name clash saves as "name (1).ext" instead of overwriting.</p></div>
     <div class="feat"><h3>Zero dependencies</h3><p>Plain Node.js 18+. No npm install, no build, no accounts, nothing leaves your machine.</p></div>
   </div>
   <h2>Install in seconds</h2>
@@ -49,7 +51,10 @@ cd splitget &amp;&amp; node server.js    # UI at http://127.0.0.1:8741</code></p
   <h2>Prefer the terminal?</h2>
   <pre><code>node cli.js --segments 16 "https://example.com/bigfile.zip"
 node cli.js --sha256 d2d2...bf "https://example.com/release.tar.gz"
+node cli.js --input urls.txt --limit-rate 2M
 node cli.js --info "https://example.com/bigfile.zip"</code></pre>
+  <h2>What it does not do</h2>
+  <p class="lead">No BitTorrent, no browser extension, no video grabbing from streaming pages, no scheduler. HTTP and HTTPS only. If you need torrents or a browser video button, aria2, Motrix or Free Download Manager are the better fit — see the comparison table in the README.</p>
   <footer>MIT licensed. <a href="https://github.com/eslam-tohamy2026/splitget">Source on GitHub</a>.</footer>
 </div>
 </body>

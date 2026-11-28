@@ -1,3 +1,5 @@
 node_modules/
 splitget-downloads/
 *.log
+.test-tmp/
+.audit/

@@ -10,22 +10,30 @@
   * { box-sizing:border-box; margin:0; }
   body { background:var(--bg); color:var(--text); font:15px/1.5 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; min-height:100vh; }
   .wrap { max-width:860px; margin:0 auto; padding:28px 20px 60px; }
-  header { display:flex; align-items:baseline; gap:12px; margin-bottom:6px; }
+  header { display:flex; align-items:baseline; gap:12px; margin-bottom:6px; flex-wrap:wrap; }
   h1 { font-size:26px; letter-spacing:-.5px; }
   h1 .grad { background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
   .tag { color:var(--dim); font-size:14px; }
+  .ver { color:var(--dim); font-size:12px; border:1px solid var(--border); border-radius:20px; padding:1px 9px; }
   .card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:18px; margin-top:18px; }
   .urlrow { display:flex; gap:10px; flex-wrap:wrap; }
+  .advrow { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
+  .advrow label { color:var(--dim); font-size:12.5px; display:flex; align-items:center; gap:6px; }
   input[type=text], input[type=number] { background:#0d1117; border:1px solid var(--border); color:var(--text); border-radius:8px; padding:10px 12px; font-size:14px; }
   input[type=text] { flex:1; min-width:220px; }
   input[type=number] { width:110px; }
+  input.sha { font-family:ui-monospace,Menlo,monospace; font-size:12.5px; flex:1; min-width:280px; }
+  input.rate { width:130px; }
   input:focus { outline:none; border-color:var(--accent); }
   button { background:linear-gradient(90deg,var(--accent),var(--accent2)); color:#fff; border:0; border-radius:8px; padding:10px 18px; font-size:14px; font-weight:600; cursor:pointer; }
   button.ghost { background:transparent; border:1px solid var(--border); color:var(--dim); font-weight:400; padding:6px 12px; }
+  button.x { background:transparent; border:0; color:var(--dim); font-size:16px; padding:2px 8px; cursor:pointer; }
+  button.x:hover { color:var(--err); }
   .probe { display:none; margin-top:14px; color:var(--dim); font-size:13.5px; }
   .probe b { color:var(--text); }
   .err { color:var(--err); font-size:13px; margin-top:10px; display:none; }
-  h2 { font-size:15px; color:var(--dim); font-weight:600; text-transform:uppercase; letter-spacing:.8px; margin:26px 0 4px; }
+  h2 { font-size:15px; color:var(--dim); font-weight:600; text-transform:uppercase; letter-spacing:.8px; margin:26px 0 4px; display:flex; align-items:center; gap:10px; }
+  h2 .spacer { flex:1; }
   .job { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin-top:12px; }
   .job .top { display:flex; align-items:center; gap:10px; }
   .job .name { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:500; }
@@ -41,16 +49,16 @@
   .stats a { color:var(--accent); text-decoration:none; }
   .stats .spacer { flex:1; }
   footer { color:var(--dim); font-size:12.5px; margin-top:34px; border-top:1px solid var(--border); padding-top:16px; }
+  footer code { color:var(--text); font-size:12px; }
   #files div a { color:var(--accent); text-decoration:none; }
   #files div { padding:3px 0; font-size:13.5px; }
   .partial { color:var(--warn); font-size:11.5px; }
-  .spin { display:inline-block; width:12px; height:12px; border:2px solid #ffffff66; border-top-color:#fff; border-radius:50%; animation:sp .7s linear infinite; vertical-align:-2px; }
-  @keyframes sp { to { transform:rotate(360deg); } }
+  .okflag { color:var(--ok); font-size:12px; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header><h1><span class="grad">splitget</span></h1><span class="tag">download manager - segmented, resumable, verified</span></header>
+  <header><h1><span class="grad">splitget</span></h1><span class="tag">download manager - segmented, resumable, verified</span><span class="ver" id="ver"></span></header>
 
   <div class="card">
     <div class="urlrow">
@@ -59,11 +67,15 @@
       <button id="addBtn">Download</button>
       <button class="ghost" id="probeBtn">Check</button>
     </div>
+    <div class="advrow">
+      <label>SHA-256 <input type="text" id="sha256" class="sha" placeholder="optional checksum to verify against" spellcheck="false"></label>
+      <label>Speed limit <input type="text" id="maxRate" class="rate" placeholder="e.g. 2M (optional)" spellcheck="false"></label>
+    </div>
     <div class="probe" id="probe"></div>
     <div class="err" id="err"></div>
   </div>
 
-  <h2>Queue</h2>
+  <h2>Queue <span class="spacer"></span><button class="ghost" id="clearBtn">Clear finished</button></h2>
   <div id="jobs"><div class="tag" id="emptyJobs">Nothing yet. Add a link above.</div></div>
 
   <h2>Files</h2>
@@ -72,6 +84,7 @@
   <footer>
     Runs entirely on your machine. Every file downloads over multiple connections at once, retries failed segments,
     resumes where it stopped (even after closing), and verifies its size and optional checksum.
+    <br>Downloads folder: <code id="outDir"></code>
   </footer>
 </div>
 <script src="/app.js"></script>
