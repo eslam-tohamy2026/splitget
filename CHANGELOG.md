@@ -36,7 +36,7 @@ A significant release: new features, several real bugs fixed, and a much larger 
 
 ### Tests
 
-- 11 tests → 31 tests: traversal safety, 206 enforcement, Digest auto-verification, corrupt/tampered state, deleted partials, skip/force/rename, probe retries, 404 handling, single-stream retry, abort-then-resume, rate limiting (unit + live), filename/URL/rate/checksum validation, and CLI smoke tests (`--version`, bad checksum, `--input`).
+- 11 tests → 32 tests: traversal safety, cross-host redirect auth scoping, 206 enforcement, Digest auto-verification, corrupt/tampered state, deleted partials, skip/force/rename, probe retries, 404 handling, single-stream retry, abort-then-resume, rate limiting (unit + live), filename/URL/rate/checksum validation, and CLI smoke tests (`--version`, bad checksum, `--input`).
 
 ## 1.0.0 — 2026-11-28
 

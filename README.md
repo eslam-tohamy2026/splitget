@@ -115,7 +115,7 @@ In short: if you need torrents or a browser video button, use aria2, Motrix or F
 
 ```bash
 npm test     # or: node test.js
-# 31 tests, including live segmented round-trips against a local server,
+# 32 tests, including live segmented round-trips against a local server,
 # kill -9 resume, checksum verification (user + server Digest), traversal
 # safety, speed limiting, skip/rename behaviour and CLI smoke tests
 ```
